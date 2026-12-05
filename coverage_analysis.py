@@ -106,3 +106,27 @@ class Analysis:
         arcpy.conversion.PointToRaster(
             self.heights_shp, "coverage", self.coverage_tif, cellsize=20)
 
+
+        
+
+    # 2c-iv - Select by Attribute + Raster to Polygon
+    def no_coverage_polygons(self):
+        query = "coverage = 'no_coverage'"
+        arcpy.management.MakeRasterLayer(self.coverage_tif, "no_coverage_lyr", query)
+        arcpy.management.SelectLayerByAttribute("no_coverage_lyr", "NEW_SELECTION", query)
+        arcpy.conversion.RasterToPolygon(
+            "no_coverage_lyr", self.no_coverage_shp, "SIMPLIFY", "coverage")
+
+    def steps(self):
+        return [
+            ("Downloading dataset", self.download),
+            ("Projecting WGS84 to ITM", self.project_to_itm),
+            ("Summarising coverage levels", self.summarise_coverage),
+            ("Drawing pie chart", self.plot_pie_chart),
+            ("Creating point shapefile", self.create_points),
+            ("Extracting heights from DTM", self.extract_heights),
+            ("Converting points to raster", self.points_to_raster),
+            ("Extracting no-coverage polygons", self.no_coverage_polygons),
+        ]
+
+
