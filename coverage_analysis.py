@@ -73,3 +73,36 @@ class Analysis:
             "Hectares": (counts * 400 / 10000).values,
         })
         summary.to_excel(self.summary_xlsx, index=False)
+
+
+        
+
+    # 2b-iii - pie chart to SVG
+    def plot_pie_chart(self):
+        counts = self.gdf["coverage"].value_counts()
+        colour_of = self.gdf.groupby("coverage")["color"].first()
+        colours = [colour_of[level] for level in counts.index]
+
+        fig, ax = plt.subplots()
+        ax.pie(counts, labels=counts.index, colors=colours,
+               wedgeprops={"edgecolor": "black"})
+        fig.savefig(self.pie_svg)
+        plt.close(fig)
+
+    # 2c-i - XY Table To Point
+    def create_points(self):
+        arcpy.env.overwriteOutput = True
+        arcpy.CheckOutExtension("Spatial")
+        arcpy.management.XYTableToPoint(
+            self.itm_csv, self.points_shp, "x_itm", "y_itm",
+            coordinate_system=arcpy.SpatialReference(2157))
+
+    # 2c-ii - Extract Values to Points
+    def extract_heights(self):
+        arcpy.sa.ExtractValuesToPoints(self.points_shp, self.dtm_path, self.heights_shp)
+
+    # 2c-iii - Point to Raster
+    def points_to_raster(self):
+        arcpy.conversion.PointToRaster(
+            self.heights_shp, "coverage", self.coverage_tif, cellsize=20)
+
