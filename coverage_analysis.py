@@ -31,7 +31,7 @@ class Analysis:
         self.output_folder = output_folder
         self.dtm_path = dtm_path
         os.makedirs(output_folder, exist_ok=True)
-                self.raw_csv = os.path.join(output_folder, "lambay_island_dataset.csv")
+        self.raw_csv = os.path.join(output_folder, "lambay_island_dataset.csv")
         self.itm_csv = os.path.join(output_folder, "lambay_island_itm.csv")
         self.summary_xlsx = os.path.join(output_folder, "coverage_summary.xlsx")
         self.pie_svg = os.path.join(output_folder, "coverage_pie.svg")
