@@ -39,3 +39,37 @@ class Analysis:
         self.heights_shp = os.path.join(output_folder, "coverage_points_heights.shp")
         self.coverage_tif = os.path.join(output_folder, "coverage_raster.tif")
         self.no_coverage_shp = os.path.join(output_folder, "no_coverage_areas.shp")
+
+
+
+            # 2a - download the CSV
+    def download(self):
+        response = requests.get(self.url)
+        with open(self.raw_csv, "wb") as file:
+            file.write(response.content)
+
+
+
+             # 2b-i - project WGS84 to ITM
+    def project_to_itm(self):
+        df = pd.read_csv(self.raw_csv, encoding="utf-8-sig")
+        geometry = gpd.points_from_xy(df["longitude"], df["latitude"])
+        gdf = gpd.GeoDataFrame(df, geometry=geometry, crs="EPSG:4326")
+        gdf = gdf.to_crs("EPSG:2157")
+        gdf["x_itm"] = gdf.geometry.x
+        gdf["y_itm"] = gdf.geometry.y
+        gdf.to_csv(self.itm_csv, index=False)
+        self.gdf = gdf
+
+
+
+           # 2b-ii - summary table to Excel
+    def summarise_coverage(self):
+        counts = self.gdf["coverage"].value_counts()
+        summary = gpd.GeoDataFrame({
+            "Coverage level": counts.index,
+            "Frequency": counts.values,
+            "Percentage": (counts / counts.sum() * 100).round(2).values,
+            "Hectares": (counts * 400 / 10000).values,
+        })
+        summary.to_excel(self.summary_xlsx, index=False)
