@@ -26,4 +26,15 @@ def browse_folder():
     folder_entry.delete(0, END)
     folder_entry.insert(0, folder)
  
- 
+def run_analysis():
+    if folder_entry.get() == "":
+        messagebox.showwarning("Missing folder", "Please choose an output folder.")
+        return
+
+    analysis = Analysis(url_entry.get(), folder_entry.get(), DTM_PATH)
+    try:
+        for name, step in analysis.steps():
+            step()
+        messagebox.showinfo("Finished", "Analysis complete!")
+    except Exception as error:
+        messagebox.showerror("Error", f"{name} failed:\n{error}")
