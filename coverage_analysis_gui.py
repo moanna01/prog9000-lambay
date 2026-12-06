@@ -50,3 +50,14 @@ url_entry = Entry(window, width=80)
 url_entry.insert(0, "https://storage.googleapis.com/surveying/modules/prog9000/lambay_island_dataset.csv")
 url_entry.grid(row=0, column=1)
 
+# 1b - output folder
+Label(window, text="Output folder:").grid(row=1, column=0)
+folder_entry = Entry(window, width=80)
+folder_entry.grid(row=1, column=1)
+Button(window, text="Browse", command=browse_folder).grid(row=1, column=2)
+
+# 1c - run button
+Button(window, text="Run", command=run_analysis).grid(row=2, column=1)
+
+window.mainloop()
+
