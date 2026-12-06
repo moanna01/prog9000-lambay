@@ -42,3 +42,11 @@ def run_analysis():
 
 window = Tk()
 window.title("Lambay Island Coverage Analysis")
+
+
+# 1a - dataset URL
+Label(window, text="Dataset URL:").grid(row=0, column=0)
+url_entry = Entry(window, width=80)
+url_entry.insert(0, "https://storage.googleapis.com/surveying/modules/prog9000/lambay_island_dataset.csv")
+url_entry.grid(row=0, column=1)
+
