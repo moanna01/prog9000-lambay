@@ -38,3 +38,7 @@ def run_analysis():
         messagebox.showinfo("Finished", "Analysis complete!")
     except Exception as error:
         messagebox.showerror("Error", f"{name} failed:\n{error}")
+
+
+window = Tk()
+window.title("Lambay Island Coverage Analysis")
