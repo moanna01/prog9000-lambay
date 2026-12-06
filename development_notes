@@ -1,0 +1,46 @@
+DEVELOPMENT LOG
+Some commit descriptions didn't save when uploading through the GitHub
+website, so this log explains what I did in each commit.
+
+Initial commit
+  Set up the GitHub repository to record my progress.
+
+Create coverage_analysis.py / Create coverage_analysis_gui.pyi
+  Split the program into two files: coverage_analysis.py for the
+  Analysis class, because the brief asks for a module with a class,
+  and a GUI file, to keep the interface separate from the processing.
+
+header and information
+  Added headers to both files with the project title, author and
+  module, plus a short description of what the program does.
+
+add imports and initialise file paths in analysis class
+  Added the imports and the Analysis class. __init__ stores the URL,
+  output folder and DTM path, creates the output folder, and sets up
+  every output file path in one place so all the methods can use them.
+
+indendation
+  One of the file path lines wasn't lined up with the others, which
+  caused an indentation error. Fixed the spacing.
+
+methods for downloading and summarising coverage data
+  Added the download method. Added the WGS84 to ITM conversion with GeoPandas, so the
+  points match the DTM and are in metres. Added the summary table,
+  counting each coverage level and working out the percentage and
+  hectares. Tested each one and checked the totals added up.
+
+rename coverage_analysis_gui.pyi to coverage_analysis_gui.py
+  The GUI file had been created with the wrong extension, so Python
+  couldn't run it. While setting up on my Windows PC, the local files
+  were also empty, so I re-downloaded them from GitHub. PyCharm
+  wouldn't work with the ArcGIS environment, so I cloned the
+  environment, installed GeoPandas, and tested from the ArcGIS Python
+  Command Prompt instead.
+
+adding methods for pie chart plotting and point conversion
+  Added the pie chart using the colours from the dataset, with black
+  outlines so the white no-coverage slice is visible. Got an
+  AttributeError because I was testing an old copy of the file; fixed
+  by updating it from GitHub. Added XY Table To Point; the first try
+  failed with a FileNotFoundError because of a relative path, fixed by
+  using the full folder path.
